@@ -92,4 +92,42 @@ class CuentaBancoClienteModelTest extends TestCase
         $this->assertSame('ES7621000000000000000000', $this->model->iban(false));
         $this->assertSame('ES76 2100 0000 0000 0000 0000 ', $this->model->iban(true));
     }
+
+    public function testGuardarLaCuentaPrincipalEnviaSusDosSentenciasComoLote(): void
+    {
+        $db = new class {
+            public string $sql = '';
+
+            public function var2str($valor): string
+            {
+                return $valor === null ? 'NULL' : "'" . $valor . "'";
+            }
+
+            /** Como fs_db2: sin $batch rechaza más de una sentencia. */
+            public function exec($sql, $transaction = null, $params = [], $batch = false): bool
+            {
+                $this->sql = $sql;
+
+                return $batch || substr_count(rtrim($sql, '; '), ';') === 0;
+            }
+        };
+        $cuenta = new class($db) extends \cuenta_banco_cliente {
+            public function __construct($db)
+            {
+                $this->db = $db;
+                $this->table_name = 'cuentasbcocli';
+                $this->codcliente = '000001';
+                $this->codcuenta = '7';
+                $this->principal = true;
+            }
+
+            public function exists()
+            {
+                return true;
+            }
+        };
+
+        $this->assertTrue($cuenta->save());
+        $this->assertStringContainsString('SET principal = false', $db->sql);
+    }
 }

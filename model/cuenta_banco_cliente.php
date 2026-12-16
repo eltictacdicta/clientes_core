@@ -196,7 +196,8 @@ class cuenta_banco_cliente extends fs_model
                 " AND codcuenta != " . $this->var2str($this->codcuenta) . ";";
         }
 
-        return $this->db->exec($sql);
+        // Con cuenta principal son dos sentencias: sin $batch se rechazan.
+        return $this->db->exec($sql, true, [], true);
     }
 
     public function delete()
