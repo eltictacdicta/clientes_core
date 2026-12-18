@@ -101,3 +101,12 @@ recargar: "Reload"
 deshacer: "Undo"
 descuentos: "Discounts"
 modificado: "Modified"
+
+# Discount groups
+grupos-descuentos: "Discount groups"
+nuevo-grupo-descuentos: "New discount group"
+descuento-d1: "Discount 1"
+descuento-d2: "Discount 2"
+descuento-d3: "Discount 3"
+descuento-d4: "Discount 4"
+restaurar-descuentos-grupo: "Restore group discounts"

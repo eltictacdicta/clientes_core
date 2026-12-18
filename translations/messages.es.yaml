@@ -101,3 +101,12 @@ recargar: "Recargar"
 deshacer: "Deshacer"
 descuentos: "Descuentos"
 modificado: "Modificado"
+
+# Grupos de descuentos
+grupos-descuentos: "Grupos de descuentos"
+nuevo-grupo-descuentos: "Nuevo grupo de descuentos"
+descuento-d1: "Descuento 1"
+descuento-d2: "Descuento 2"
+descuento-d3: "Descuento 3"
+descuento-d4: "Descuento 4"
+restaurar-descuentos-grupo: "Restaurar descuentos del grupo"
