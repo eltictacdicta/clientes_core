@@ -85,7 +85,11 @@ class clientes_controller extends fs_controller
      */
     protected function requireMutationCsrf(?callable $onFailure = null): bool
     {
-        if ($this->requireCsrf()) {
+        // requireCsrf() devuelve TRUE en GET: sin exigir POST, un enlace externo
+        // podría borrar o modificar datos.
+        if (!$this->request->isMethod('POST')) {
+            $this->new_error_msg('Esta acción solo acepta peticiones POST.');
+        } elseif ($this->requireCsrf()) {
             return true;
         }
 
